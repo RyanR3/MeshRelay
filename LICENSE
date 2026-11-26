@@ -1,0 +1,113 @@
+MeshRelay End-User Licence
+
+Copyright (c) 2025-2026 R3 Systems. All rights reserved.
+
+This licence covers the MeshRelay Android app as published in binary form
+(the APK files on the Releases page of https://github.com/RyanR3/MeshRelay),
+together with its documentation (together, "the App"). The licensor is
+R3 Systems ("we", "us"). Questions about this licence can be raised through
+the issues page of that GitHub repository.
+
+By installing or using the App you agree to this licence. If you do not
+agree, do not install or use the App.
+
+1. WHAT YOU MAY DO
+
+   a. Use. You may install and use the App on any number of devices, for
+      personal, commercial, government or public-safety purposes, at no
+      charge.
+
+   b. Redistribute unmodified copies. You may copy and pass on the App, for
+      example by mirroring it in an app catalogue or marketplace, an MDM or
+      fleet-management system, or an integrator's package, provided that:
+        - the APK is exactly as we published it (same file, same signature);
+        - this licence and THIRD_PARTY_LICENSES.txt go with it, or are
+          clearly linked from where it is offered; and
+        - you do not charge a fee for the App itself. You may charge for your
+          own services, such as hosting, configuration, support or hardware,
+          as long as the App is not presented as being sold.
+
+2. WHAT YOU MAY NOT DO
+
+   Except where applicable law allows it regardless of this licence, you may
+   not:
+     - modify, adapt, translate or create derivative works of the App;
+     - reverse engineer, decompile or disassemble the App;
+     - remove, alter or hide any copyright, licence or third-party notice;
+     - sell, rent or lease the App, or redistribute a modified or re-signed
+       copy of it.
+
+3. NAMES AND LOGOS
+
+   This licence does not grant any right to use the MeshRelay name, the
+   R3 Systems name or their logos, except to identify the unmodified App
+   truthfully (for example, "MeshRelay by R3 Systems").
+
+4. THIRD-PARTY COMPONENTS
+
+   The App includes software from third parties. Those components are
+   licensed under their own terms, listed in THIRD_PARTY_LICENSES.txt and in
+   the App under Settings > About. Nothing in this licence limits your rights
+   under those terms.
+
+5. THE SERVICE IS NOT OURS
+
+   The App connects to MeshRelay servers, TAK servers and other services
+   chosen by you or your organisation. Those services are provided by
+   whoever runs them, not by us. We do not operate, monitor or control them,
+   and are not responsible for their availability, security, data handling
+   or content. Accounts, recordings, transcripts and other data on a server
+   are the responsibility of that server's operator.
+
+6. NO WARRANTY
+
+   THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTY OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT.
+
+   THE APP IS NOT A SUBSTITUTE FOR CERTIFIED OR PRIMARY EMERGENCY
+   COMMUNICATIONS EQUIPMENT, FOR LAND MOBILE RADIO, OR FOR CALLING 911 OR
+   YOUR LOCAL EMERGENCY NUMBER. DO NOT RELY ON IT AS YOUR ONLY MEANS OF
+   COMMUNICATION WHERE LIFE, SAFETY OR PROPERTY IS AT RISK.
+
+   We do not guarantee that the App, or any network, server or device it
+   uses, will be available, uninterrupted or error-free; that any
+   transmission, message, emergency alert or status will be delivered, or
+   delivered on time; that audio will be clear or intelligible; that any
+   location shown or sent is accurate or current; that encryption will
+   protect against every threat; or that the App will work with any
+   particular radio, accessory, phone, TAK product, Zello service or other
+   system. You use the App at your own risk, and you are responsible for
+   having backup means of communication.
+
+7. LIMITATION OF LIABILITY
+
+   TO THE FULLEST EXTENT PERMITTED BY LAW, R3 SYSTEMS AND ITS OWNERS,
+   CONTRIBUTORS AND SUPPLIERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT,
+   INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR
+   ANY LOSS OF LIFE, PERSONAL INJURY, PROPERTY DAMAGE, LOSS OF DATA, LOSS OF
+   PROFITS OR BUSINESS INTERRUPTION, ARISING OUT OF OR RELATED TO THE APP OR
+   ITS USE OR FAILURE, INCLUDING A MISSED, DELAYED OR UNDELIVERED
+   TRANSMISSION OR ALERT, HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, EVEN
+   IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. BECAUSE THE APP IS PROVIDED
+   FREE OF CHARGE, WHERE LIABILITY CANNOT BE EXCLUDED IT IS LIMITED TO
+   US$0 OR, IF THAT IS NOT PERMITTED, TO THE LOWEST AMOUNT THE LAW ALLOWS.
+
+   Some jurisdictions do not allow certain warranties or liabilities to be
+   excluded. In those places, the exclusions above apply only as far as the
+   law allows.
+
+8. TERMINATION
+
+   This licence ends automatically if you break any of its terms. You must
+   then stop using and distributing the App and delete your copies. Sections
+   5 to 9 continue to apply after termination.
+
+9. GENERAL
+
+   This licence is governed by the laws of the State of New York, United
+   States, excluding its conflict-of-law rules. If any part of it is found
+   unenforceable, the rest remains in effect. We may publish a new version
+   of this licence with a later release of the App; each release is covered
+   by the licence published with it. All rights not expressly granted are
+   reserved by R3 Systems.

@@ -1,0 +1,228 @@
+# MeshRelay
+
+MeshRelay is a push-to-talk radio app for Android, built for public-safety and volunteer agencies. Users talk on shared channels through a MeshRelay server over the internet, over the local Wi-Fi network, or phone to phone with no network at all, and the app uses every path it has at once so a dropped link does not drop the conversation. With a server, an agency also gets unit status, emergency alerts, a dispatch console, channel history with transcripts, and bridges to LMR radios and Zello Work.
+
+The server is a separate, open-source project: [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer) (AGPL-3.0).
+
+## Download
+
+**Latest release: [MeshRelay V4.0.4](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.0.4-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+
+Requires **Android 8.0 or later**.
+
+### Install
+
+1. Download the APK on your Android phone.
+2. Open the file. If Android asks, allow your browser or file manager to install unknown apps.
+3. Open MeshRelay. The first-run setup connects you to your agency's server with a QR code from your admin, or sets the phone up for local-only use, then walks you through the permissions.
+
+**Updating:** install the new APK over the old one. Your channels, settings and sign-in are kept. This works from V2.2 and later.
+
+**Coming from V1.x to V2.1.0:** those versions were signed with a different key, so Android will refuse to install over them. Uninstall the old app first, then install the new one. Channels and settings from the old install are not carried over.
+
+**Hardware PTT buttons after an update:** some PTT buttons depend on MeshRelay's accessibility service, and Android switches it off whenever the app is updated. The app tells you once after each update if it needs turning back on. On Android 13 and later, if the switch is greyed out ("controlled by restricted settings"), open App info, tap the menu (top right) and choose **Allow restricted settings** first.
+
+## Screenshots
+
+Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts screens also have a **Search callsign** box at the top.
+
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/main.png" width="250" alt="Main screen"> | <img src="docs/screenshots/menu.png" width="250" alt="Menu"> | <img src="docs/screenshots/unit-status.png" width="250" alt="Unit status"> |
+| Main screen | Menu | Unit status and EMERGENCY |
+| <img src="docs/screenshots/channel-options.png" width="250" alt="Channel options"> | <img src="docs/screenshots/channel-history.png" width="250" alt="Channel History"> | <img src="docs/screenshots/settings.png" width="250" alt="Settings"> |
+| Channel options | Channel History with transcripts | Settings |
+| <img src="docs/screenshots/messages-tak.png" width="250" alt="Messages with TAK contacts"> | <img src="docs/screenshots/contacts-tak.png" width="250" alt="Contacts with TAK contacts"> | <img src="docs/screenshots/tactical-mode.png" width="250" alt="Tactical Mode"> |
+| Messages with TAK contacts | Contacts with TAK contacts | Tactical Mode |
+
+| | |
+|:---:|:---:|
+| <img src="docs/screenshots/landscape-right.png" width="400" alt="Landscape, PTT on the right"> | <img src="docs/screenshots/landscape-left.png" width="400" alt="Landscape, PTT on the left"> |
+| Landscape, PTT on the right | Landscape, PTT on the left |
+
+## Features
+
+### Talking
+
+- **Channels.** Colour-coded channels: 5 to 10 when you set them up on the phone, or the channels your agency defines on its server. Tap a channel to talk on it; **Always listen** keeps you hearing other channels too.
+- **Dual watch.** Two channels side by side, each with its own PTT button (and its own hardware key if you want).
+- **Automatic multi-path (default).** The app uses the server (internet), the local network (Wi-Fi or LAN multicast) and a direct phone-to-phone link at the same time. If one path drops, the others keep working. You can also choose a single path: Server only, Local only, or Wi-Fi Direct only.
+- **Phone to phone with no network.** The path the app calls "Wi-Fi Direct" uses Google Nearby Connections, which links nearby phones over Bluetooth and Wi-Fi without a router or mobile data.
+- **Direct channels.** Side menu > New Direct Channel creates a channel that stays between nearby phones and never goes through the server.
+- **Voice quality.** 16 kHz Opus audio, clean mixing when two people talk at once, a jitter buffer for poor networks, and a satellite mode (low bitrate, packet duplication) for satellite links.
+- **Digital Radio Voice.** Optional effect that makes incoming voice sound like a digital LMR radio. Off by default; it changes only what you hear.
+- **PTT tones.** Short local tones for floor granted or denied, channel busy, PTT release and connection changes, with their own volume.
+- **Floating PTT button** to talk while another app is in front, and a **Duplex** option.
+
+### Screen and layout
+
+- **Status bar.** One line shows which paths are connected (Server, Local, Direct) and your unit status. A lock icon shows when the server connection is encrypted.
+- **Bottom panels.** The menu, your status, channel options and every other pop-up slide up from the bottom of the screen.
+- **Landscape Mode.** A two-pane layout with the channels on one side and a large PTT button on the other. Settings (and the menu) let you put the PTT button on the left or the right.
+- **Tactical Mode.** A red-only, low-light theme on every screen, with the screen dimmed all the way down. Switch it on from the menu or Settings.
+
+### Hardware PTT buttons
+
+- **Samsung XCover key.** Assign the XCover side key to MeshRelay in Samsung's own button settings. It works in the background and with the screen off.
+- **Any other button.** Volume keys, headset buttons, USB-C and Bluetooth PTT accessories, and the PTT keys on rugged phones can be assigned in Settings > Hardware PTT.
+- **Diagnostics.** Settings > Hardware PTT > Hardware Button Diagnostics shows every signal a button sends, so a button that does not work can be sorted out.
+- **What other apps can do.** Many rugged phones report their PTT keys as Android broadcasts. MeshRelay acts on such a broadcast only for a button you have assigned in Settings > Hardware PTT, and Samsung's XCover key report is accepted only on Samsung phones, where only the system can send it. Other vendors' broadcasts are not protected by Android, so another app on the phone could imitate a button you have assigned. Install only apps you trust on phones used for PTT.
+
+### Emergencies
+
+- **Emergency alert.** Tap your status and choose **EMERGENCY**. A 3-second countdown lets you cancel. The alert goes to dispatch and to everyone on your channel, with your location, and keeps being re-sent until the server confirms it.
+- When someone else raises an emergency you get an alarm tone, vibration and a red banner with **Tap to locate**, even with PTT tones off.
+- **EMERGENCY channel** (server v4.7.0 or later). A listen-only channel above the channel list that every unit hears. While a unit's alert is active, the server moves that unit's audio there so the working channel stays clear.
+- **Open mic after emergency** (Settings, off by default) keeps your microphone open until the emergency is cleared, so dispatch can hear what is happening.
+- Emergency features need a server connection. MeshRelay is not a replacement for calling 911 or for your agency's primary radio system.
+
+### Security
+
+- **Encrypted, authenticated server connection** (server v4.7.0 or later). Everything between the phone and the server is encrypted, and the server must prove its identity before the phone signs in. If a server's identity changes, the app warns you and does not connect.
+- **One-time QR sign-in.** An admin can enroll a phone with a one-time QR code from the server dashboard. The phone gets its own key on first sign-in, so the code cannot be reused. Usernames and passwords still work.
+- **Encrypted channels and Key Groups.** Channels can be encrypted with AES-256 keys, shared between phones as Key Groups. An encrypted channel whose key is missing, expired or unusable refuses to transmit and tells you to renew the key. Key updates sent between phones are signed, so a phone only accepts a new key from someone who holds the group's key.
+- QR codes are never applied silently: you confirm the server or key first.
+
+### Channel History and transcripts
+
+- Each channel's menu has a **History** window. With server v4.6.0 or later it lists recent transmissions from the server (who, when, how long) with a transcript when your agency has transcription switched on. Tap play on any of them to catch up on traffic you missed.
+- Without a server, or on Direct channels, it shows the audio the phone itself received while the app was open.
+
+### Unit status and dispatch
+
+- **Unit status.** Available, Busy, En route, On scene or Out of service, set from the main screen. Dispatch sees it and can set it for you.
+- **Busy and Out of service mute channel audio** while you stay connected, on the map and reachable. An emergency on your channel still comes through.
+- **Messages from dispatch** arrive as a "Dispatch" conversation, with replies and delivered and read marks. Dispatch is pinned at the top of Contacts.
+- **Share location with dispatch** (on by default, Settings). Your position shows on your agency's dispatch console map, including with the screen off.
+- **Share my position** (on by default, Settings). Sends your position to other phones on your channels and to your TAK server. Turn it off to stop; you still see others. During your own emergency alert your position is always sent.
+
+### Messages, contacts and map
+
+- Channel and direct text messages.
+- Contacts list with voice calls and voice groups.
+- With a TAK server connected, TAK users show in Messages and Contacts with a **TAK** tag, their team colour and role. You can message them directly and find them on the map. On a busy server the lists show the nearest 200 (Messages also keeps anyone you have a conversation with), and the **Search callsign** box finds anyone else.
+- Map of shared positions, with a channel picker and Street (OpenStreetMap), Satellite and Topo (USGS The National Map) map types. The Map button on a contact centres the map on that contact's last position. Positions shared between phones on an encrypted channel are encrypted with the channel key.
+
+### Agency features (server)
+
+- **Agency channel names.** Your agency names its channels on the server dashboard. Every phone and the dispatch console show the same names, updated live; they cannot be renamed on the phone.
+- **Guest invites.** Side menu > Invite Guest shows a QR code that gives someone a temporary login in your agency (4 hours to 7 days).
+- **LMR radio and Zello Work bridges.** A server can link channels to two-way radios and to Zello Work channels, in both directions. Bridged and mutual-aid channels show in your channel list like any other channel.
+
+### TAK integration
+
+- **TAK server.** Send your position to a TAK server with your callsign, team colour and role. All 14 TAK team colours are available. Certificate enrollment by credentials or QR code, with the server's certificate shown for you to confirm first.
+- **TAK contacts and map.** TAK users appear in Messages and Contacts with a **TAK** tag, for direct messages and a map button. Only real TAK users are listed (a TAK app with a team set), not gateway feeds such as APRS or sensors. The map shows your TAK team-mates' positions, the nearest 300 in view on a busy server. The app keeps up to 5,000 TAK contacts, the nearest first.
+- **Emergency in TAK.** While your own emergency is active and TAK is connected, your position in TAK shows a standard 911 alert.
+- **Light on battery and data.** Position reports adapt to whether you are moving, how fast, and how much battery is left.
+- **ATAK plugins.** MeshRelay ATAK plugins, which control MeshRelay from inside ATAK, are available separately.
+
+### Battery
+
+- MeshRelay lets the phone sleep while idle and wakes only when something arrives. GPS is used while you are moving and drops to a low-power check when you stop. When no nearby phones are around, the app looks for them less often.
+
+## Requirements
+
+- Android 8.0 (API 26) or later.
+- Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
+- **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
+- **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections.
+
+## What's new in V4.0.4
+
+The first public release.
+
+- **Licence and privacy.** Settings > About now shows the app's licence, a privacy note and the open-source licences of the components it uses.
+- **Map attribution.** The map credits OpenStreetMap contributors and USGS The National Map.
+- **Share my position.** A new switch in Settings (on by default) stops sending your position to other phones and to TAK. You still see everyone else. During your own emergency alert your position is still sent.
+- **Housekeeping.** Removed an unused sound. Tightened what the accessibility service and hardware-key broadcasts can do. Button presses are no longer written to the system log, except for your PTT buttons and while Button diagnostics is open. The link screen MeshRelay Lite uses to find the app no longer does anything when another app opens it.
+
+Includes everything in V4.0.3.
+
+## What's new in V4.0.3
+
+MeshRelay Lite (ATAK plugin) now shows every channel, and your own emergency shows in TAK.
+
+**ATAK link**
+- Fixed: MeshRelay Lite could show an old, shorter channel list (for example 10 of 20 channels) when the MeshRelay screen was closed. Lite now always gets the full, current list, with MeshRelay in the background.
+
+**TAK**
+- When you raise an emergency in MeshRelay and TAK is connected, your position in TAK shows a standard 911 alert, visible to every TAK user. It clears when the emergency is cleared. A cancelled countdown sends nothing.
+
+## What's new in V4.0.2
+
+MeshRelay Lite (ATAK plugin) can now listen to a radio channel from its map marker, and keeps playing with MeshRelay in the background.
+
+**ATAK link**
+- Press play on a radio channel's map marker in ATAK to listen to it through MeshRelay. Audio keeps playing with the MeshRelay screen closed. It is listen-only: the microphone is never opened for it.
+- Channels you listen to this way are not added to your own always-listen list in MeshRelay.
+- Listening stops when the channel is removed by the server or MeshRelay disconnects from the server.
+
+## What's new in V4.0.1
+
+**Update if you use a large TAK server.**
+
+**TAK**
+- Large servers: contacts and map markers no longer flash on and off on servers with around a thousand or more units. V4.0 kept at most 1,000 and kept swapping them; V4.0.1 holds up to 5,000 and keeps the nearest.
+- People, not feeds: only real TAK users are listed. A position must come from a TAK app with a team set, so tracks added by gateways such as APRS feeds or sensors are hidden.
+- With many contacts: the map draws the nearest 300 in view. Messages lists the nearest 200 plus anyone you have a conversation with; Contacts lists the nearest 200. A new **Search callsign** box on both screens finds anyone.
+- TAK reports with impossible positions are ignored (one could freeze the Map screen), and a contact can no longer stay listed for more than 24 hours without reporting again.
+
+**If someone is missing from your TAK list:** V4.0.1 hides anything that is not a TAK app with a team set. If a real user is hidden, tell your administrator.
+
+**Map and contacts**
+- Satellite and Topo map types were blank (the map service behind them had been retired, and a zoom limit stopped Topo loading close in). Both work again, and a map type that cannot load falls back to the street map with a notice.
+- The Map button on a MeshRelay contact now centres the map on that contact's last position.
+- The Contacts list no longer blinks when it refreshes.
+
+**Large text**
+- At a large font or display size, Settings rows no longer squeeze their titles into a one-letter column. Labels shrink instead of breaking mid-word, and the status line stays on one line.
+
+## What's new in V4.0
+
+**Update now if you use a TAK server.** Every earlier version could crash after a few minutes connected to a busy TAK server. V4.0 fixes this.
+
+**New look**
+- One-line status bar, with a lock icon when the server connection is encrypted.
+- The menu and the status panel slide up from the bottom, and every pop-up in the app is now a bottom panel.
+- Redesigned Settings screen.
+- Landscape Mode: a two-pane layout, with a setting to put the PTT button on the left or the right.
+- Tactical Mode now covers every screen: red only, with the screen dimmed all the way down.
+
+**TAK**
+- Fixed the crash on busy TAK servers (see above).
+- Much lower battery and data use: position reports adapt to movement, speed and battery level, and the phone is no longer kept awake.
+- All 14 TAK team colours, including Dark Blue and Brown.
+- TAK users show in Messages and Contacts with a TAK tag, with direct messaging and a map button.
+- The TAK map shows your team-mates' positions only.
+- "All Chat Rooms" is removed.
+- The TAK certificate confirmation can no longer be missed if you leave Settings while the app checks the server.
+
+**Audio and connection**
+- Smoother audio on unstable Wi-Fi: audio packets that arrive late or out of order are put back in order instead of being dropped.
+- A dead server connection is noticed sooner and the app reconnects faster.
+- Less battery use when no nearby phones are around.
+
+**Security and keys**
+- Channel key updates sent between phones are now signed.
+- Create Key Group lists only the channels that exist on the phone.
+
+## Licence
+
+MeshRelay is closed source. It is free to use, and you may redistribute unmodified copies of the published APK (for example in an app catalogue or MDM) as long as the licence and third-party notices go with it and no fee is charged for the app. See [LICENSE](LICENSE) for the full terms, including the warranty disclaimer.
+
+## Privacy
+
+MeshRelay has no analytics, advertising or crash reporting. See [PRIVACY.md](PRIVACY.md) for what is sent where and what each permission is used for.
+
+## Third-party software
+
+MeshRelay uses open-source components under their own licences. See [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt), also shown in the app under Settings > About.
+
+## Support
+
+Report problems and ask questions on the [Issues](https://github.com/RyanR3/MeshRelay/issues) page. For accounts, channels or server problems, contact your agency's MeshRelay administrator.
+
+## Trademarks
+
+MeshRelay is not affiliated with or endorsed by the TAK Product Center, Zello, Samsung or any radio manufacturer. Names such as ATAK, TAK, Zello, Samsung and XCover are trademarks of their respective owners.

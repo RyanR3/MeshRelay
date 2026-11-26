@@ -1,0 +1,26 @@
+# APK-only repository: README, licence, privacy note, notices and screenshots.
+# APKs are published as release assets only, never committed.
+
+# Ignore everything
+*
+
+# Except these
+!.gitignore
+!README.md
+!LICENSE
+!LICENSE.txt
+!PRIVACY.md
+!PRIVACY.txt
+!THIRD_PARTY_LICENSES.txt
+!docs/
+!docs/screenshots/
+!docs/screenshots/*.png
+
+# Never commit, even if allowlisted above
+*.apk
+*.aab
+*.keystore
+*.jks
+keystore.properties
+local.properties
+.DS_Store
