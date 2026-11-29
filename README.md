@@ -6,9 +6,19 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 ## Download
 
-**Latest release: [MeshRelay V4.0.4](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.0.4-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+**Latest release: [MeshRelay V4.0.5](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.0.5-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
 
 Requires **Android 8.0 or later**.
+
+The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.3**, the ATAK plugin that controls MeshRelay from inside ATAK. It is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.0.5-release.apk`. There is one plugin file per ATAK version:
+
+| Plugin APK | ATAK version |
+|---|---|
+| `ATAK-Plugin-MeshRelayLite-1.3--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
+| `ATAK-Plugin-MeshRelayLite-1.3--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
+| `ATAK-Plugin-MeshRelayLite-1.3--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
+
+MeshRelay Lite 1.3 carries MeshRelay V4.0.5 and can install or update it from its pane in ATAK, so an ATAK user needs only the plugin file. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
@@ -127,6 +137,19 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 - Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
 - **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
 - **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections.
+
+## What's new in V4.0.5
+
+Smoother set-up with MeshRelay Lite (ATAK plugin). MeshRelay Lite 1.3 can install and update MeshRelay from inside ATAK.
+
+**ATAK link**
+- When MeshRelay Lite installed the app, MeshRelay asks "Allow this ATAK to control MeshRelay?" as the last step of first-run set-up, instead of waiting until Lite first tries to connect.
+- If an ATAK asks for control while MeshRelay is open, the question shows straight away instead of the next time you open the app.
+- New **Settings > ATAK control** lists the ATAK builds you allowed or refused. **Forget** removes an answer, and MeshRelay asks again the next time that ATAK connects.
+- An ATAK you have not allowed is told only that your approval is needed (or that you refused), so Lite can say so instead of "Connecting...". It still gets nothing else.
+- MeshRelay tells Lite which server you are signed in to, so Lite offers play only on that server's radio channel markers.
+
+Includes everything in V4.0.4.
 
 ## What's new in V4.0.4
 

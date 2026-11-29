@@ -1,11 +1,11 @@
 # MeshRelay privacy note
 
-This note describes what the MeshRelay Android app (V4.0.4) does with your data. It is published by R3 Systems, the maker of the app. The app itself sends nothing to R3 Systems: it talks only to the server it is set up with. Who can see your data depends on who runs that server. Most servers are run by the agency that uses them. Where R3 Systems hosts the server for an agency, R3 Systems is that server's operator.
+This note describes what the MeshRelay Android app (V4.0.5) does with your data. It is published by R3 Systems, the maker of the app. The app itself sends nothing to R3 Systems: it talks only to the server it is set up with. Who can see your data depends on who runs that server. Most servers are run by the agency that uses them. Where R3 Systems hosts the server for an agency, R3 Systems is that server's operator.
 
 ## In short
 
 - No analytics, no advertising, no crash reporting, no tracking. The app does not report to R3 Systems on its own.
-- What you say, type and share goes only to the places listed below: the MeshRelay server your agency set up, an optional TAK server you set up, other phones on your channels, map tile providers, and Google Play services.
+- What you say, type and share goes only to the places listed below: the MeshRelay server your agency set up, an optional TAK server you set up, other phones on your channels, the optional MeshRelay Lite plugin in ATAK on the same phone, map tile providers, and Google Play services.
 
 ## Where data goes
 
@@ -22,6 +22,8 @@ The server can record transmissions and create transcripts. How long recordings,
 **A TAK server (optional).** Only if you set one up in Settings. It receives your position (unless Share my position is off), callsign, team colour and role, the messages you send to TAK users, and, while your own emergency is active, a 911 alert with your position. TAK certificates you enroll are stored on the phone.
 
 **Other phones.** Your voice, messages, callsign and position are shared with other MeshRelay phones on your channels: over the server, over the local Wi-Fi or LAN (multicast), and phone to phone using Google Nearby Connections (Bluetooth and Wi-Fi). On an encrypted channel these are encrypted with the channel key. **Share my position** in Settings (on by default) controls whether your position is sent to other phones and to an optional TAK server. When it is off, your position is not sent to them, except while your own emergency alert is active, when it is still sent. Positions of others are still received and shown.
+
+**MeshRelay Lite in ATAK (optional).** MeshRelay Lite is a plugin that lets ATAK on the same phone control MeshRelay. MeshRelay passes it, inside the phone and not over the network: whether you are connected and transmitting, your callsign, your channels and the selected one, who is talking, the volume, full-duplex and dual-watch settings, the radio channels you listen to from ATAK, and the public identity key of the server you are signed in to, which the plugin uses to check that a radio channel's map marker belongs to that server. This goes only to an ATAK that MeshRelay trusts: one signed with the official ATAK release key, or one you allowed when MeshRelay asked "Allow this ATAK to control MeshRelay?". An ATAK you have not allowed learns only that your approval is waiting or that you refused, nothing else.
 
 **Map tile providers.** When you open the map, tiles are downloaded from OpenStreetMap (street map) and the U.S. Geological Survey's The National Map (satellite and topo). These providers see your IP address and the map area you view.
 
@@ -46,6 +48,7 @@ The server can record transmissions and create transcripts. How long recordings,
 
 - Settings, sign-in details, channel keys, contacts and text message history are stored in the app's private storage. Android backup is disabled for the app.
 - Audio the phone itself received for a channel's History is kept in memory only, up to 20 transmissions per channel, and is gone when the app closes. History from the server is fetched from the server when you open it.
+- Your answer to "Allow this ATAK to control MeshRelay?" is stored on the phone, for that ATAK build. Settings > ATAK control lists the ATAK builds you allowed or refused; Forget removes an answer, and MeshRelay asks again the next time that ATAK tries to connect.
 - The diagnostic log is written to the phone and leaves it only if you share it yourself (Settings > View logs > Share).
 
 ## Contact
