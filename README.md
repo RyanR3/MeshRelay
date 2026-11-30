@@ -10,15 +10,15 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 Requires **Android 8.0 or later**.
 
-The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.3**, the ATAK plugin that controls MeshRelay from inside ATAK. It is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.0.5-release.apk`. There is one plugin file per ATAK version:
+The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.4**, the ATAK plugin that controls MeshRelay from inside ATAK. It is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.0.5-release.apk`. There is one plugin file per ATAK version:
 
 | Plugin APK | ATAK version |
 |---|---|
-| `ATAK-Plugin-MeshRelayLite-1.3--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
-| `ATAK-Plugin-MeshRelayLite-1.3--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
-| `ATAK-Plugin-MeshRelayLite-1.3--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
+| `ATAK-Plugin-MeshRelayLite-1.4--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
+| `ATAK-Plugin-MeshRelayLite-1.4--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
+| `ATAK-Plugin-MeshRelayLite-1.4--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-MeshRelay Lite 1.3 carries MeshRelay V4.0.5 and can install or update it from its pane in ATAK, so an ATAK user needs only the plugin file. The plugin files are tak.gov-signed and load only on official ATAK.
+MeshRelay Lite 1.4 carries MeshRelay V4.0.5 and can install or update it from its pane in ATAK, so an ATAK user needs only the plugin file. From 1.4 it can also fetch a newer MeshRelay app from this repository's releases when you tap Update. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
