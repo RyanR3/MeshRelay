@@ -6,11 +6,11 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 ## Download
 
-**Latest release: [MeshRelay V4.1.0](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.1.0-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+**Latest release: [MeshRelay V4.2.0](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.2.0-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
 
 Requires **Android 8.0 or later**.
 
-The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.5**, the ATAK plugin that controls MeshRelay from inside ATAK. It is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.1.0-release.apk`. There is one plugin file per ATAK version:
+The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.5**, the ATAK plugin that controls MeshRelay from inside ATAK. It is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.2.0-release.apk`. There is one plugin file per ATAK version:
 
 | Plugin APK | ATAK version |
 |---|---|
@@ -18,7 +18,7 @@ The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRel
 | `ATAK-Plugin-MeshRelayLite-1.5--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
 | `ATAK-Plugin-MeshRelayLite-1.5--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-An ATAK user needs only the plugin file: MeshRelay Lite 1.5 carries MeshRelay V4.1.0 and installs it from its pane. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
+An ATAK user needs only the plugin file: MeshRelay Lite 1.5 carries MeshRelay V4.1.0 and installs it from its pane, then offers **Update MeshRelay to V4.2.0**. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
@@ -137,6 +137,24 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 - Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
 - **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
 - **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections.
+
+## What's new in V4.2.0
+
+MeshRelay now remembers **Always listen** on radio-bridge, Zello and mutual-aid channels across restarts, and is ready for the next MeshRelay Lite, which adds shared channels to ATAK.
+
+**Always listen is remembered**
+- **Always listen** on radio-bridge (LMR), Zello and mutual-aid channels now comes back after you stop and reopen MeshRelay, swipe it away, or restart the phone. Before, only your agency's own channels kept it.
+- It comes back only on the same server and sign-in, and only once the server confirms the channel is still there under the same name. If the server removes the channel or gives its number to another channel, always listen stops on it.
+- With **Start on boot** on, a remembered channel is heard after a restart without opening the app.
+- Always listen on a group someone invites you to lasts for the session only.
+- Fixed: agency channels added to the list after the app opened (when the server sends your agency's channel list) lost their always listen setting.
+
+**Ready for MeshRelay Lite 1.6 (coming, not released yet)**
+- The next MeshRelay Lite will let you find and add the server's shared channels from inside ATAK, and use shared-channel map markers: see a channel's details, listen to it, stop, or make it your channel. Shared channels need server v4.12.0 or later; the map markers also need MeshRelay Server v4.13.0.
+- Listening to a channel from a map marker is temporary and is not remembered.
+- When MeshRelay refuses a PTT or Dual Watch request from ATAK (for example on a listen-only channel), it now tells MeshRelay Lite why.
+
+Includes everything in V4.1.0.
 
 ## What's new in V4.1.0
 

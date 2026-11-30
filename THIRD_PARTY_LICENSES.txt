@@ -3,7 +3,7 @@ MeshRelay - Third-party software notices
 
 MeshRelay for Android includes the open-source and third-party components
 listed below. This list was produced from the app's resolved release runtime
-classpath (Gradle releaseRuntimeClasspath) for MeshRelay 4.1.0. Each component
+classpath (Gradle releaseRuntimeClasspath) for MeshRelay 4.2.0. Each component
 remains under its own licence; nothing here changes those terms.
 
 Contents
