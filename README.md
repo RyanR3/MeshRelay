@@ -6,11 +6,11 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 ## Download
 
-**Latest release: [MeshRelay V4.0.5](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.0.5-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+**Latest release: [MeshRelay V4.1.0](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.1.0-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
 
 Requires **Android 8.0 or later**.
 
-The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.4**, the ATAK plugin that controls MeshRelay from inside ATAK. It is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.0.5-release.apk`. There is one plugin file per ATAK version:
+The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.4**, the ATAK plugin that controls MeshRelay from inside ATAK. It is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.1.0-release.apk`. There is one plugin file per ATAK version:
 
 | Plugin APK | ATAK version |
 |---|---|
@@ -18,7 +18,7 @@ The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRel
 | `ATAK-Plugin-MeshRelayLite-1.4--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
 | `ATAK-Plugin-MeshRelayLite-1.4--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-MeshRelay Lite 1.4 carries MeshRelay V4.0.5 and can install or update it from its pane in ATAK, so an ATAK user needs only the plugin file. From 1.4 it can also fetch a newer MeshRelay app from this repository's releases when you tap Update. The plugin files are tak.gov-signed and load only on official ATAK.
+An ATAK user needs only the plugin file: MeshRelay Lite 1.4 installs the MeshRelay app from the copy it carries (V4.0.5) and then offers **Update MeshRelay to V4.1.0**, which it downloads from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
@@ -137,6 +137,39 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 - Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
 - **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
 - **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections.
+
+## What's new in V4.1.0
+
+MeshRelay now keeps working with its screen closed, can start when the phone starts, and adds shared channels and channel pictures (with server v4.12.0).
+
+**Runs in the background**
+- Swiping MeshRelay away or pressing Back no longer disconnects it. It stays signed in, keeps playing your channels, and PTT keys keep working. The notification has **Stop MeshRelay** to shut it down completely (it asks first).
+- With the screen closed you can still transmit, use **Full Duplex** and **Dual Watch**, and control all of it from MeshRelay Lite in ATAK.
+- An incoming voice call rings with the screen closed: a banner with **Answer** and **Decline** while the phone is in use, or the call screen over the lock screen.
+- A group invite that arrives while the screen is closed or the phone is locked shows a notification; open the app to join or decline.
+- The app remembers the channel you were on.
+
+**Start on boot (optional)**
+- New **Settings > Connection > Start on boot**, off by default. After a restart MeshRelay signs in again and plays incoming audio without opening its screen.
+- The microphone stays off after a boot start until you tap **Enable talking** in the notification or open the app. Android does not allow a microphone to be opened at boot, so a PTT press before that is refused with the denied tone rather than sending silence.
+- On a phone with a PIN or password, Android starts apps only after the first unlock.
+
+**Shared channels and channel pictures (need MeshRelay Server v4.12.0)**
+- **Find Channels** lists the channels the server shares with your agency. Add the ones you want; some are listen only.
+- Channels can show a small picture, such as an agency logo, set on the server. Channels without one show a plain shield.
+
+**Talking and listening**
+- The Push to Talk button shows the name of the channel you will talk on.
+- Automatic connection mode: fixed doubled or echoing audio when a phone received the same transmission over more than one path with different delays. Each talker is now played from one path at a time, and the app moves to another path only when that one stops or is clearly losing audio.
+- Dual Watch on a server: channel B is now heard and transmitted on correctly.
+- The QR scanner opens the way you are holding the phone instead of sideways.
+
+**Fixed**
+- "Incoming PTT Call" alerts that appeared every couple of minutes with the screen closed. They were position updates from other phones, not calls.
+- The app joined its channel twice each time it was opened.
+- A second caller while you are in a call now gets "busy" straight away instead of ringing out.
+
+Includes everything in V4.0.5.
 
 ## What's new in V4.0.5
 

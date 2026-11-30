@@ -1,6 +1,6 @@
 # MeshRelay privacy note
 
-This note describes what the MeshRelay Android app (V4.0.5) does with your data. It is published by R3 Systems, the maker of the app. The app itself sends nothing to R3 Systems: it talks only to the server it is set up with. Who can see your data depends on who runs that server. Most servers are run by the agency that uses them. Where R3 Systems hosts the server for an agency, R3 Systems is that server's operator.
+This note describes what the MeshRelay Android app (V4.1.0) does with your data. It is published by R3 Systems, the maker of the app. The app itself sends nothing to R3 Systems: it talks only to the server it is set up with. Who can see your data depends on who runs that server. Most servers are run by the agency that uses them. Where R3 Systems hosts the server for an agency, R3 Systems is that server's operator.
 
 ## In short
 
@@ -11,9 +11,11 @@ This note describes what the MeshRelay Android app (V4.0.5) does with your data.
 
 **The MeshRelay server your agency configures.** Its operator receives:
 - your sign-in (username and password, or the one-time QR enrollment and the device key created from it);
-- your voice transmissions, text messages, delivery and read marks, unit status and channel activity;
+- your voice transmissions, text messages, delivery and read marks, unit status and channel activity, including the shared channels you add from the server's channel list;
 - emergency alerts, which include your location;
 - your position for the agency's dispatch console map. **Share location with dispatch** is on by default and can be switched off in Settings.
+
+The app also downloads from the server the small pictures (logos) your agency set for its channels.
 
 The server can record transmissions and create transcripts. How long recordings, transcripts, messages and positions are kept is decided by the server's operator under their own policy.
 
@@ -29,6 +31,12 @@ The server can record transmissions and create transcripts. How long recordings,
 
 **Google Play services.** Used for location (the fused location provider) and for Nearby Connections. Google's handling of that data is covered by Google's own terms.
 
+## Running in the background
+
+- MeshRelay stays signed in and keeps listening after you leave its screen or swipe it away, so calls and PTT keys keep working. Android shows this as a notification for as long as it runs. **Stop MeshRelay** in that notification, or in the app, shuts it down completely.
+- With its screen closed, the microphone is used only while you hold a PTT key, while Full Duplex is on, or during a voice call you made or answered.
+- **Start on boot** (Settings > Connection) is off by default. When you turn it on, MeshRelay signs in again after the phone restarts, without opening its screen, and plays incoming audio. The microphone stays off until you tap **Enable talking** in the notification or open the app. While the switch is off, nothing runs when the phone starts.
+
 ## Permissions and what they are used for
 
 | Permission | Used for |
@@ -37,16 +45,17 @@ The server can record transmissions and create transcripts. How long recordings,
 | Location (precise and approximate) | Your position for the map, dispatch, other phones, emergency alerts and an optional TAK server. The app does not ask for Android's "allow all the time" background location; it keeps using location with the screen off only while its foreground service runs, which Android shows as a notification. |
 | Camera | Scanning QR codes (sign-in, server setup, TAK enrollment, key sharing). No photos or video are stored or sent. |
 | Bluetooth and Nearby devices | Finding and connecting to nearby phones with Nearby Connections, and Bluetooth PTT accessories. |
-| Notifications | Showing the connection status, incoming calls, messages and emergency alerts. |
+| Notifications | Showing the connection status, incoming calls, group invites, messages and emergency alerts. |
 | Display over other apps | The optional floating PTT button. |
 | Accessibility service (optional, off until you turn it on) | Receiving the hardware PTT key you assigned while the app is in the background or the screen is off, and checking which app is in front so the key can be left to the ATAK plugin when ATAK is open. It does not record, store or send what is on your screen. |
-| Battery optimisation exemption | Declared so the connection can stay up in the background; the app does not currently ask for it, and you can grant or remove it in Android's battery settings. |
-| Full-screen notifications | Showing an incoming voice call over the lock screen. |
+| Battery optimisation exemption | So the connection can stay up in the background. The app asks for it only when you turn on Start on boot; you can grant or remove it in Android's battery settings. |
+| Run at startup | Only when Start on boot is on: signing in again after the phone restarts. |
+| Full-screen notifications | Showing an incoming voice call over the lock screen, or as a banner while the phone is in use. |
 | USB | Optional USB audio and USB PTT accessories. |
 
 ## What stays on the phone
 
-- Settings, sign-in details, channel keys, contacts and text message history are stored in the app's private storage. Android backup is disabled for the app.
+- Settings, sign-in details, channel keys, contacts, text message history, the channel you last selected and the channel pictures downloaded from the server are stored in the app's private storage. Android backup is disabled for the app.
 - Audio the phone itself received for a channel's History is kept in memory only, up to 20 transmissions per channel, and is gone when the app closes. History from the server is fetched from the server when you open it.
 - Your answer to "Allow this ATAK to control MeshRelay?" is stored on the phone, for that ATAK build. Settings > ATAK control lists the ATAK builds you allowed or refused; Forget removes an answer, and MeshRelay asks again the next time that ATAK tries to connect.
 - The diagnostic log is written to the phone and leaves it only if you share it yourself (Settings > View logs > Share).
