@@ -6,11 +6,11 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 ## Download
 
-**Latest release: [MeshRelay V4.2.0](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.2.0-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+**Latest release: [MeshRelay V4.3.0](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.3.0-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
 
 Requires **Android 8.0 or later**.
 
-The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.6**, the ATAK plugin that controls MeshRelay from inside ATAK. It is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.2.0-release.apk`. There is one plugin file per ATAK version:
+**[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.6**, the ATAK plugin that controls MeshRelay from inside ATAK, is on the [V4.2.0 release](https://github.com/RyanR3/MeshRelay/releases/tag/V4.2.0); the V4.3.0 release holds the app only. Lite is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.3.0-release.apk`. There is one plugin file per ATAK version:
 
 | Plugin APK | ATAK version |
 |---|---|
@@ -18,7 +18,7 @@ The same release also holds **[MeshRelay Lite](https://github.com/RyanR3/MeshRel
 | `ATAK-Plugin-MeshRelayLite-1.6--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
 | `ATAK-Plugin-MeshRelayLite-1.6--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
+An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.3.0**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
@@ -55,13 +55,14 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 ### Talking
 
 - **Channels.** Colour-coded channels: 5 to 10 when you set them up on the phone, or the channels your agency defines on its server. Tap a channel to talk on it; **Always listen** keeps you hearing other channels too.
+- **Listener count.** Each channel shows how many other people would hear you right now, with a radio mark on channels that have a radio behind them (server v4.14.0 or later; phones on the local network and Wi-Fi Direct are counted without one).
 - **Dual watch.** Two channels side by side, each with its own PTT button (and its own hardware key if you want).
-- **Automatic multi-path (default).** The app uses the server (internet), the local network (Wi-Fi or LAN multicast) and a direct phone-to-phone link at the same time. If one path drops, the others keep working. You can also choose a single path: Server only, Local only, or Wi-Fi Direct only.
+- **Automatic multi-path (default).** The app uses the server (internet), the local network (Wi-Fi or LAN multicast) and a direct phone-to-phone link at the same time. If one path drops, the others keep working. You can also choose a single path: Server only, Local only, or Wi-Fi Direct only. The local network path uses Wi-Fi, Ethernet or a hotspot, never mobile data or a VPN; **Settings > Connection > Local network interface** can pin one.
 - **Phone to phone with no network.** The path the app calls "Wi-Fi Direct" uses Google Nearby Connections, which links nearby phones over Bluetooth and Wi-Fi without a router or mobile data.
 - **Direct channels.** Side menu > New Direct Channel creates a channel that stays between nearby phones and never goes through the server.
 - **Voice quality.** 16 kHz Opus audio, clean mixing when two people talk at once, a jitter buffer for poor networks, and a satellite mode (low bitrate, packet duplication) for satellite links.
 - **Digital Radio Voice.** Optional effect that makes incoming voice sound like a digital LMR radio. Off by default; it changes only what you hear.
-- **PTT tones.** Short local tones for floor granted or denied, channel busy, PTT release and connection changes, with their own volume.
+- **PTT tones.** Short local tones for floor granted or denied, queued, channel busy, PTT release and connection changes, with their own volume. **Empty channel tone** (on by default) plays a different press tone when nobody else would hear you; you still transmit.
 - **Floating PTT button** to talk while another app is in front, and a **Duplex** option.
 
 ### Screen and layout
@@ -80,11 +81,12 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 
 ### Emergencies
 
-- **Emergency alert.** Tap your status and choose **EMERGENCY**. A 3-second countdown lets you cancel. The alert goes to dispatch and to everyone on your channel, with your location, and keeps being re-sent until the server confirms it.
+- **Emergency alert.** Tap your status and choose **EMERGENCY**. A 3-second countdown lets you cancel. The alert goes to dispatch and to everyone on your channel, with your location, and keeps being re-sent until the server confirms it. With server v4.14.0 it also reaches other agencies that share a mutual-aid or shared channel with you.
+- **Nearby phones.** The alert is also sent phone to phone over the local network and Wi-Fi Direct, so nearby MeshRelay phones are alerted even in another agency or with no server. Without a server you can still raise an emergency; it then reaches nearby phones only, not dispatch.
 - When someone else raises an emergency you get an alarm tone, vibration and a red banner with **Tap to locate**, even with PTT tones off.
 - **EMERGENCY channel** (server v4.7.0 or later). A listen-only channel above the channel list that every unit hears. While a unit's alert is active, the server moves that unit's audio there so the working channel stays clear.
-- **Open mic after emergency** (Settings, off by default) keeps your microphone open until the emergency is cleared, so dispatch can hear what is happening.
-- Emergency features need a server connection. MeshRelay is not a replacement for calling 911 or for your agency's primary radio system.
+- **Open mic after emergency** (Settings; on by default when your server has an EMERGENCY channel) keeps your microphone open until the emergency is cleared, so dispatch can hear what is happening. It keeps running with the app closed or the screen off, and a notification shows whether the microphone is on. An emergency that is still active comes back if the app is restarted; the open mic then waits for you to reopen it.
+- Dispatch is reached only through a server connection. MeshRelay is not a replacement for calling 911 or for your agency's primary radio system.
 
 ### Security
 
@@ -117,7 +119,7 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 
 - **Agency channel names.** Your agency names its channels on the server dashboard. Every phone and the dispatch console show the same names, updated live; they cannot be renamed on the phone.
 - **Guest invites.** Side menu > Invite Guest shows a QR code that gives someone a temporary login in your agency (4 hours to 7 days).
-- **LMR radio and Zello Work bridges.** A server can link channels to two-way radios and to Zello Work channels, in both directions. Bridged and mutual-aid channels show in your channel list like any other channel.
+- **LMR radio and Zello Work bridges.** A server can link channels to two-way radios and to Zello Work channels, in both directions. Bridged and mutual-aid channels show in your channel list like any other channel. With server v4.14.0 an agency can also link a radio into a shared channel it owns.
 
 ### TAK integration
 
@@ -129,14 +131,68 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 
 ### Battery
 
-- MeshRelay lets the phone sleep while idle and wakes only when something arrives. GPS is used while you are moving and drops to a low-power check when you stop. When no nearby phones are around, the app looks for them less often.
+- MeshRelay lets the phone sleep while idle and wakes only when something arrives. GPS is used while you are moving and drops to a low-power check when you stop; it starts in low-power mode and turns on only when the phone really moves. While you stand still, dispatch gets your position every 4 minutes. When no nearby phones are around, the app looks for them less often, and local network traffic is never sent over mobile data.
 
 ## Requirements
 
 - Android 8.0 (API 26) or later.
 - Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
 - **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
-- **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections.
+- **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections, and an emergency still alerts nearby MeshRelay phones (not dispatch).
+
+## What's new in V4.3.0
+
+MeshRelay emergencies now reach nearby phones directly, even without a server, and the emergency open mic keeps running with the app closed. Channels show how many people are listening, and the app uses less battery.
+
+**Emergencies: nearby phones**
+- Your emergency is now also sent phone to phone, over the local network and Wi-Fi Direct, every few seconds while it lasts. Nearby MeshRelay phones ring, show a red **Nearby emergency** banner with your last known position, and play your audio as emergency audio, even when they are in another agency or have no server. The banner says the alert was not confirmed by a server.
+- When the server also alerts the same unit, the phone shows one banner (the server's), rings once and plays the audio once.
+- Each emergency is signed with a new key, so no other phone can move, refresh or clear your alert. On an encrypted channel the alert is encrypted with the channel key, like your audio.
+- **No server?** You can now raise an emergency with only the local network or Wi-Fi Direct. The app warns that dispatch will not be alerted and sends to nearby phones only. The open mic is not opened automatically in this case; PTT works as usual.
+- A nearby alert from a channel you do not have lets you choose to listen to that unit's audio. **Hide** on a nearby alert hides it and stops playing its audio as emergency audio.
+- Fixed: a nearby phone of another agency on the same local channel heard your emergency open mic as ordinary channel audio, with no alert.
+
+**Emergencies: other agencies (needs MeshRelay Server v4.14.0)**
+- The server now also alerts phones of another agency that has a mutual-aid or shared channel on in common with the unit. They see the unit as "callsign [Agency]" and hear it on their EMERGENCY channel.
+
+**Emergency open mic**
+- **Open mic after emergency** now keeps sending with the app swiped away, the screen off or the phone locked, until the emergency is cleared.
+- A notification shows whether the microphone is really on. If Android stops the microphone, the notification says so and has a **Reopen mic** button.
+- The open mic goes to the server only after the server has confirmed your emergency, so it never goes out on your working channel or a radio linked to it.
+- While it runs, a PTT press, a channel change or closing the screen does not end it. Voice calls and Full Duplex are not available. **Stop MeshRelay** closes the microphone; the emergency stays up.
+- **Restored after a restart.** If MeshRelay is restarted while your emergency is active (for example, Android closed it), the emergency comes back and is sent again. The open mic stays off until you tap to reopen it. An emergency is not restored when more than 35 minutes have passed.
+
+**Emergency alerts from others**
+- Alerts no longer disappear after 10 minutes while the emergency is still active. They stay until the server clears them, or until 35 minutes after the server last showed the emergency was alive.
+- **Hide** now keeps a server alert hidden on your phone until it is cleared. It no longer comes back and rings again when the unit's phone re-sends it. Hiding never changes the emergency for anyone else.
+
+**Listener count and empty channel tone**
+- Each channel shows a person icon with how many other people would hear you right now. A dash means the number is not known (never a false 0); a dimmed number is 0 or out of date. With a server, the count needs MeshRelay Server v4.14.0. Phones on the local network and Wi-Fi Direct are counted too.
+- A small radio mark shows on radio-bridge (LMR) and Zello channels, and on shared channels with a radio linked.
+- New **Settings > Empty channel tone** (on by default, with the PTT tones on): when nobody else would hear you, the press tone is a different, softer one. You still transmit. The first time in each session a short note says "Nobody else is on this channel".
+- The empty channel tone never plays on radio-bridge or Zello channels, on shared channels with a radio linked, on the EMERGENCY channel, during your own emergency, when a dispatch console is on the channel, or when the count is not known or out of date.
+
+**Shared channels with a radio (needs MeshRelay Server v4.14.0)**
+- An agency can link one of its LMR radios into a shared channel it owns. The radio's traffic is heard on the shared channel and, if the owning agency allows it, talking there keys the radio, also for other agencies. These channels show the radio mark.
+- "Listen only" on a shared channel row now stays readable when the channel's area name is long.
+
+**Tones**
+- The queued tone ("Queue and replay" floor control) now plays. Before, it never sounded. It is not transmitted.
+- With the app in the background, a refused or pre-empted PTT press during your own emergency is now recognised: the press stops and its tone plays. Refusal tones that sound while the microphone is open are not transmitted.
+
+**Battery**
+- Local network traffic (audio, presence, positions, channel names, key updates and nearby emergency alerts) now goes out only on a local network: Wi-Fi, Ethernet or a hotspot / tethering. It is never sent over mobile data or a VPN, where it could not reach anyone.
+- GPS now starts in its low-power mode and turns on when the phone really moves. A single jumpy indoor position no longer turns it on. During any emergency GPS stays on.
+- While you stand still, the dispatch console gets your position every 4 minutes instead of every minute, sent together with the connection's keep-alive. While moving, and during an emergency, nothing changes.
+- The phone no longer sends extra keep-alives to the server between the server's own checks.
+- The map screen's GPS now stops when the map is not on screen, and the map no longer sends its own position broadcast every 5 seconds.
+- Settings > View logs now starts with traffic and GPS counters (counts only), to help find battery problems.
+
+**Local network**
+- ZeroTier and other VPNs are no longer used for the Local path. Before, the app preferred a VPN interface for local audio when there was one. Phones that talked to each other over a VPN should use a server instead.
+- New **Settings > Connection > Local network interface**: **Automatic** (Wi-Fi, then Ethernet, then hotspot / tethering) or a fixed choice, for example when a wired mesh radio and Wi-Fi are connected at the same time. A VPN chosen in an older version is cleared and Automatic is used.
+
+Includes everything in V4.2.0.
 
 ## What's new in V4.2.0
 
