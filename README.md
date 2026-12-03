@@ -6,11 +6,11 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 ## Download
 
-**Latest release: [MeshRelay V4.3.0](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.3.0-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+**Latest release: [MeshRelay V4.4.0](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.4.0-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
 
 Requires **Android 8.0 or later**.
 
-**[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.6**, the ATAK plugin that controls MeshRelay from inside ATAK, is on the [V4.2.0 release](https://github.com/RyanR3/MeshRelay/releases/tag/V4.2.0); the V4.3.0 release holds the app only. Lite is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.3.0-release.apk`. There is one plugin file per ATAK version:
+**[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.6**, the ATAK plugin that controls MeshRelay from inside ATAK, is on the [V4.2.0 release](https://github.com/RyanR3/MeshRelay/releases/tag/V4.2.0); the V4.4.0 release holds the app only. Lite is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.4.0-release.apk`. There is one plugin file per ATAK version:
 
 | Plugin APK | ATAK version |
 |---|---|
@@ -18,7 +18,7 @@ Requires **Android 8.0 or later**.
 | `ATAK-Plugin-MeshRelayLite-1.6--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
 | `ATAK-Plugin-MeshRelayLite-1.6--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.3.0**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
+An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.4.0**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
@@ -139,6 +139,51 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 - Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
 - **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
 - **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections, and an emergency still alerts nearby MeshRelay phones (not dispatch).
+
+## What's new in V4.4.0
+
+**This is a required update.** MeshRelay Server v4.15.0 accepts only the encrypted sign-in, so MeshRelay now signs in only that way and remembers your server's key. Big agencies get a faster roster, device management (MDM) can set up the sign-in, and direct talk uses much less data.
+
+**Why this update is required**
+- MeshRelay Server v4.15.0 accepts only the encrypted sign-in. Apps older than V3.16.4 cannot sign in to it at all.
+- V4.4.0 works with MeshRelay Server v4.7.0 and later. **Servers older than v4.7.0 are no longer supported by this app:** it cannot sign in to them. Ask your server administrator to update the server before you update the phones.
+- When a server does not answer the encrypted sign-in, the status line now says "The server did not answer. It may be offline, or it may need updating." instead of only "Reconnecting".
+- When a server says it needs a newer app, MeshRelay shows the server's message and how to fix it, instead of a wrong-password error.
+
+**Encrypted sign-in only**
+- MeshRelay now signs in to a server only with the encrypted sign-in. The older, unencrypted sign-in has been removed, and the app never falls back to it, not even when the server does not answer. No sign-in details, audio or messages go to the server unencrypted.
+- **The server's key is remembered.** The phone stores your server's identity key from the server QR code, or at the first sign-in with a typed password. After a first sign-in with a typed password, the app shows the start of the key so you can compare it with the server fingerprint on the dashboard.
+- If a server later shows a different key, the phone refuses to sign in and shows both keys (the stored one and the server's). This protects you from a device pretending to be your server.
+- **Settings > Connection > Forget server key:** use this only when your agency reinstalled or moved the server and the phone now refuses it. The phone then saves the server's key at the next sign-in. Scanning a new server QR code also works.
+- A server QR code whose key is damaged is refused, with a request for a new QR code. A QR code without a key (from an older dashboard) still works as before. When you scan a QR code that carries a key, the confirmation shows the start of that key.
+- **Guest invites** made in the app now carry the server's key, so the guest's phone knows the right server from the start.
+
+**Large agencies**
+- With MeshRelay Server v4.15.0, the roster (who is online) comes in pages and then only changes, instead of the whole list every time. This is faster and uses less data on servers with many users. With older servers the app uses the old roster, as before.
+- The Contacts and Messages lists stay smooth with thousands of names.
+- **Create Group** and **Create Voice Group** now have a search field and an "n selected" line instead of one check box per name, so they open quickly on big servers. Your selection is kept while you search.
+
+**Device management (MDM)**
+- An MDM that supports Android managed configuration (for example Samsung Knox) can now set up the server sign-in, so nobody has to type a password or scan a QR code. Keys: `server_address`, `username`, `password`, `agency_id`, `callsign` (optional) and `server_key` (optional).
+- When the MDM sets the sign-in, the first-run screens skip the server step, and Settings > Connection shows "Server sign-in set by your organisation."
+- Administrators: see the admin guide, [MeshRelay: server sign-in by MDM (managed configuration)](https://github.com/RyanR3/MeshRelay/blob/main/docs/MDM-managed-configuration.md), for each key, examples and the rules.
+
+**Direct talk**
+- Direct (person-to-person) talk is now always compressed with Opus, the same as channel audio. It uses much less data. Phones with older app versions can still hear it.
+- **Hardware PTT keys now talk direct while the direct-talk screen is open.** Every PTT key (XCover key, Bluetooth and USB PTT buttons, A/B keys) talks to that person instead of keying your channel. When you leave the direct-talk screen, the keys go back to your channel. A press that started direct never keys the channel.
+- **Voice groups:** voice group audio is now labelled correctly as Opus, so members hear it clearly.
+
+**Dispatch can talk to one unit (needs MeshRelay Server v4.15.0)**
+- A dispatch console on the new server can talk to one unit directly. The app plays it like any direct talk, shows who is calling and lets you answer.
+
+**Requirements**
+- MeshRelay Server v4.7.0 or later. Older servers are not supported.
+- The paged roster and dispatch talking to one unit need MeshRelay Server v4.15.0.
+- Device management needs an MDM that supports Android managed configuration.
+
+**Known limits**
+- After a server is reinstalled or moved, phones refuse it until someone uses **Forget server key** or scans a new server QR code.
+- On a phone whose sign-in is set by device management, the MDM's server key wins: Forget server key stores the organisation's key again.
 
 ## What's new in V4.3.0
 
