@@ -6,11 +6,11 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 ## Download
 
-**Latest release: [MeshRelay V4.4.0](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.4.0-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+**Latest release: [MeshRelay V4.4.1](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.4.1-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
 
 Requires **Android 8.0 or later**.
 
-**[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.6**, the ATAK plugin that controls MeshRelay from inside ATAK, is on the [V4.2.0 release](https://github.com/RyanR3/MeshRelay/releases/tag/V4.2.0); the V4.4.0 release holds the app only. Lite is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.4.0-release.apk`. There is one plugin file per ATAK version:
+**[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.6**, the ATAK plugin that controls MeshRelay from inside ATAK, is on the [V4.2.0 release](https://github.com/RyanR3/MeshRelay/releases/tag/V4.2.0); the V4.4.1 release holds the app only. Lite is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.4.1-release.apk`. There is one plugin file per ATAK version:
 
 | Plugin APK | ATAK version |
 |---|---|
@@ -18,7 +18,7 @@ Requires **Android 8.0 or later**.
 | `ATAK-Plugin-MeshRelayLite-1.6--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
 | `ATAK-Plugin-MeshRelayLite-1.6--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.4.0**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
+An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.4.1**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
@@ -139,6 +139,15 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 - Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
 - **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
 - **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections, and an emergency still alerts nearby MeshRelay phones (not dispatch).
+
+## What's new in V4.4.1
+
+A small update: the channel list shows **Always listen** more clearly.
+
+- The second bar that appeared beside a channel's colour bar while Always listen was on is gone.
+- Instead, a green headphone icon sits over the middle of the channel's colour bar, and the bar turns light blue while Always listen is on. When you turn Always listen off, the bar goes back to the channel's own colour. (In Tactical Mode the icon and bar keep the Tactical Mode colours.)
+- Channel rows no longer shift when you turn Always listen on or off, which leaves more room for long channel names.
+- Always listen itself works as before. No other changes; V4.4.1 works with the same servers as V4.4.0.
 
 ## What's new in V4.4.0
 
