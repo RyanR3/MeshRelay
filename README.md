@@ -6,11 +6,11 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 ## Download
 
-**Latest release: [MeshRelay V4.4.3](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.4.3-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+**Latest release: [MeshRelay V4.4.4](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.4.4-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
 
 Requires **Android 8.0 or later**.
 
-**[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.6**, the ATAK plugin that controls MeshRelay from inside ATAK, is on the [V4.2.0 release](https://github.com/RyanR3/MeshRelay/releases/tag/V4.2.0); the V4.4.3 release holds the app only. Lite is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.4.3-release.apk`. There is one plugin file per ATAK version:
+**[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite) 1.6**, the ATAK plugin that controls MeshRelay from inside ATAK, is on the [V4.2.0 release](https://github.com/RyanR3/MeshRelay/releases/tag/V4.2.0); the V4.4.4 release holds the app only. Lite is only for phones that run ATAK; without ATAK, download just `MeshRelay-V4.4.4-release.apk`. There is one plugin file per ATAK version:
 
 | Plugin APK | ATAK version |
 |---|---|
@@ -18,7 +18,7 @@ Requires **Android 8.0 or later**.
 | `ATAK-Plugin-MeshRelayLite-1.6--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
 | `ATAK-Plugin-MeshRelayLite-1.6--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.4.3**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
+An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.4.4**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
@@ -76,6 +76,7 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 
 - **Samsung XCover key.** Assign the XCover side key to MeshRelay in Samsung's own button settings. It works in the background and with the screen off.
 - **Any other button.** Volume keys, headset buttons, USB-C and Bluetooth PTT accessories, and the PTT keys on rugged phones can be assigned in Settings > Hardware PTT.
+- **Channel knob or keys.** Two keys, or a handset's channel knob, can be assigned as Channel next and Channel previous in Settings > Hardware PTT; the app says the new channel's name. A preset sets up the Siyata SD7 Ultra's knob and PTT key.
 - **Diagnostics.** Settings > Hardware PTT > Hardware Button Diagnostics shows every signal a button sends, so a button that does not work can be sorted out.
 - **What other apps can do.** Many rugged phones report their PTT keys as Android broadcasts. MeshRelay acts on such a broadcast only for a button you have assigned in Settings > Hardware PTT, and Samsung's XCover key report is accepted only on Samsung phones, where only the system can send it. Other vendors' broadcasts are not protected by Android, so another app on the phone could imitate a button you have assigned. Install only apps you trust on phones used for PTT.
 
@@ -111,7 +112,7 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 ### Messages, contacts and map
 
 - Channel and direct text messages.
-- Contacts list with voice calls and voice groups.
+- Contacts list with voice calls.
 - With a TAK server connected, TAK users show in Messages and Contacts with a **TAK** tag, their team colour and role. You can message them directly and find them on the map. On a busy server the lists show the nearest 200 (Messages also keeps anyone you have a conversation with), and the **Search callsign** box finds anyone else.
 - Map of shared positions, with a channel picker and Street (OpenStreetMap), Satellite and Topo (USGS The National Map) map types. The Map button on a contact centres the map on that contact's last position. Positions shared between phones on an encrypted channel are encrypted with the channel key.
 
@@ -139,6 +140,12 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 - Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
 - **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
 - **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections, and an emergency still alerts nearby MeshRelay phones (not dispatch).
+
+## What's new in V4.4.4
+
+- **Channel next / Channel previous keys** (Settings > Hardware PTT): step through your channels with two hardware keys or a handset's channel knob. The app says the new channel's name. A **Siyata SD7 Ultra preset** sets up that handset's knob and PTT key in one tap.
+- **Create Voice Group** is removed from the Contacts screen; **Create Group** in the main menu replaced it.
+- Nothing else is changed; V4.4.4 works with the same servers as V4.4.3.
 
 ## What's new in V4.4.3
 
