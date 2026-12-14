@@ -6,7 +6,7 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 ## Download
 
-**Latest release: [MeshRelay V4.4.8](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.4.8-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+**Latest release: [MeshRelay V4.4.9](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.4.9-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
 
 Requires **Android 8.0 or later**.
 
@@ -18,7 +18,7 @@ Requires **Android 8.0 or later**.
 | `ATAK-Plugin-MeshRelayLite-1.6--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
 | `ATAK-Plugin-MeshRelayLite-1.6--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.4.8**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
+An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.4.9**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
@@ -140,6 +140,10 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 - Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
 - **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
 - **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections, and an emergency still alerts nearby MeshRelay phones (not dispatch).
+
+## What's new in V4.4.9
+
+- **"is talking" label:** in portrait, the name of the person talking no longer covers the volume slider; it has its own line above it. Nothing else is changed.
 
 ## What's new in V4.4.8
 
