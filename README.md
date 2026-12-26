@@ -6,7 +6,7 @@ The server is a separate, open-source project: [MeshRelay Server](https://github
 
 ## Download
 
-**Latest release: [MeshRelay V4.4.12](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.4.12-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
+**Latest release: [MeshRelay V4.4.61](https://github.com/RyanR3/MeshRelay/releases/latest)** (file `MeshRelay-V4.4.61-release.apk`), on the [Releases](https://github.com/RyanR3/MeshRelay/releases) page.
 
 Requires **Android 8.0 or later**.
 
@@ -18,7 +18,7 @@ Requires **Android 8.0 or later**.
 | `ATAK-Plugin-MeshRelayLite-1.6--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
 | `ATAK-Plugin-MeshRelayLite-1.6--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.4.12**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
+An ATAK user needs only the plugin file: MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and installs it from its pane, then offers **Update MeshRelay to V4.4.61**. It adds Find channels and shared-channel and area map markers. The MeshRelay Lite 1.5 files stay on the V4.2.0 release for anyone who needs the previous version. When a newer app is published here, the pane offers **Update MeshRelay** and downloads it from this repository's releases when you tap it. The plugin files are tak.gov-signed and load only on official ATAK.
 
 ### Install
 
@@ -137,9 +137,18 @@ Screenshots show V4.0; names are blurred. Since V4.0.1 the Messages and Contacts
 ## Requirements
 
 - Android 8.0 (API 26) or later.
-- Microphone permission. Location, nearby devices, camera (for QR codes) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
+- Microphone permission. Location, nearby devices, camera (for QR codes, and the body cam on Siyata handsets) and notification permissions are requested for the features that need them. See [PRIVACY.md](PRIVACY.md) for what each one is used for.
 - **For server features** (status, dispatch, emergencies, History from the server, guest invites, agency channel names, bridges): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer), run by your agency or hosted for it by R3 Systems. Some features need a recent server version, as noted above; v4.7.0 or later is recommended.
 - **Without a server:** phones can still talk to each other on the same Wi-Fi or LAN (Local) and phone to phone over Nearby Connections, and an emergency still alerts nearby MeshRelay phones (not dispatch).
+
+## What's new in V4.4.61
+
+- **Siyata SD7 Ultra:** the top display shows the channel, who is talking and emergencies, with a night mode; the SOS key raises and clears an emergency; the channel knob, side buttons and front button can be set up; group invites are answered with the knob. All of it is on one settings page, shown on Siyata handsets only.
+- **Body cam (Siyata handsets only):** streams the camera to your own media server (RTSP, RTSPS, RTMP or SRT), with an optional watermark, sound and copy on the phone. By default it also starts when you raise an emergency, once a media server is set up. See [PRIVACY.md](PRIVACY.md).
+- **Handset management (Siyata handsets):** with MeshRelay Server v4.21.0 or later the handset reports its status, an agency administrator can send and lock its settings and body cam setup, and the dispatch console can show the body cam.
+- **BTECH BS-50 speaker-mic:** the PTT button and the channel rocker work.
+- **Phones without Google Play services:** position sharing now works, and they keep listening on the local network while Wi-Fi is on.
+- **Fixed:** the open mic after an emergency no longer closes when it is quiet; Direct channels appear and end properly on phones reached only over the local network; the app fully leaves a selected group or channel that is removed; the keyboard no longer covers the group name in Create Group on Android 17.
 
 ## What's new in V4.4.12
 

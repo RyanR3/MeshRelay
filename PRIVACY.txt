@@ -1,16 +1,16 @@
 MESHRELAY PRIVACY NOTE
 
-This note describes what the MeshRelay Android app (V4.3.0) does with your data. It is published by R3 Systems, the maker of the app. The app itself sends nothing to R3 Systems: it talks only to the server it is set up with. Who can see your data depends on who runs that server. Most servers are run by the agency that uses them. Where R3 Systems hosts the server for an agency, R3 Systems is that server's operator.
+This note describes what the MeshRelay Android app (V4.4.61) does with your data. It is published by R3 Systems, the maker of the app. The app itself sends nothing to R3 Systems: it talks only to the server it is set up with and the other places listed below. Who can see your data depends on who runs that server. Most servers are run by the agency that uses them. Where R3 Systems hosts the server for an agency, R3 Systems is that server's operator.
 
 IN SHORT
 
 - No analytics, no advertising, no crash reporting, no tracking. The app does not report to R3 Systems on its own.
-- What you say, type and share goes only to the places listed below: the MeshRelay server your agency set up, an optional TAK server you set up, other phones on your channels, the optional MeshRelay Lite plugin in ATAK on the same phone, map tile providers, and Google Play services.
+- What you say, type and share goes only to the places listed below: the MeshRelay server your agency set up, an optional TAK server you set up, a body cam media server if one is set up on a Siyata handset, other phones on your channels, the optional MeshRelay Lite plugin in ATAK on the same phone, map tile providers, and Google Play services.
 
 WHERE DATA GOES
 
 The MeshRelay server your agency configures. Its operator receives:
-- your sign-in (username and password, or the one-time QR enrollment and the device key created from it);
+- your sign-in (username and password, or the one-time QR code, setup link or setup code and the device key created from it);
 - your voice transmissions, text messages, delivery and read marks, unit status and channel activity, including the shared channels you add from the server's channel list;
 - emergency alerts, which include your location;
 - your position for the agency's dispatch console map. Share location with dispatch is on by default and can be switched off in Settings.
@@ -22,6 +22,15 @@ The app also asks the server how many other people are listening on each of your
 The server can record transmissions and create transcripts. How long recordings, transcripts, messages and positions are kept is decided by the server's operator under their own policy.
 
 Servers hosted by R3 Systems. Some agencies have R3 Systems host their MeshRelay server. On a hosted server, R3 Systems has administrator access and can see everything the server holds: accounts, recordings, transcripts, messages and positions. That data is on the server only because the service needs it to work. R3 Systems uses its access only to run and support the service. It does not sell the data, does not use it for advertising or any other purpose, and does not share it with anyone outside your agency unless the law requires it. If you are not sure who runs your server, ask your agency's administrator.
+
+Siyata handsets: status and settings. On handsets made by Siyata, the app also sends the MeshRelay server a status report: the handset's make and model, its Android and app version, the battery level and whether it is charging, the kind of network in use and its signal level, the state of the body cam, the version of the agency's settings profile in use and, while the body cam streams, the stream's address (see Body cam). It is sent after each sign-in, when the battery, charging, network, body cam or profile changes, and at least every 5 minutes while signed in. The app has no switch to turn it off. The server's administrators and your agency's administrators can see it. They can also send the handset a settings profile: the settings on its Siyata SD7 page and the body cam setup, including whether the body cam sends sound and whether it starts when you raise an emergency. They can lock these settings; the app then shows "Set by your agency" and you cannot change them on the handset. The server cannot start or stop the body cam. When you log out, or sign in to another server or account, the locks and the agency's body cam setup are removed from the handset. Other phones send no status report and ignore settings profiles.
+
+Body cam (Siyata handsets only). On handsets made by Siyata, the app can stream the handset's camera to a media server. Other phones have no body cam. Nothing is streamed until a media server is set up, by you in Settings or by your agency through the MeshRelay server.
+- What is sent: video, and sound from the microphone only when Audio is on (off by default). With sound on, your own transmissions are in the stream too. Unless Watermark is off, the picture shows your callsign, the date and time, and your position. The position is left out while your status is Out of service, and while Share my position is off unless your own emergency is active.
+- Where it goes: from the handset straight to the media server. That server's operator decides who can watch it and whether it is recorded. RTSP and RTMP streams are not encrypted; RTSPS streams are, and SRT streams are when a passphrase is set.
+- When it runs: from when you start it until you stop it, also with the screen off. Start on emergency is on by default: once a media server is set up, raising an emergency also starts the body cam, without its start tone, and it keeps running after the emergency is cleared, until you stop it. Android shows a notification for as long as the body cam runs. Test connection sends 10 seconds of video.
+- Who else is told: while it streams, the app gives the MeshRelay server the stream's address, including its user name and password, inside the encrypted connection. The server can use it to show the video on the dispatch consoles that can see your position, and can add the address to your position in TAK, where people who can see your position can watch it too. While the body cam runs, the position reports for dispatch also carry the direction the camera points, and are sent more often when you turn.
+- Copy on the phone: Keep a copy on this phone is on by default. It stores the same video, with sound when Audio is on, in the app's own folder on the phone, up to the storage limit you choose; the oldest recordings are deleted first. The app does not encrypt or upload these recordings. Uninstalling the app deletes them.
 
 A TAK server (optional). Only if you set one up in Settings. It receives your position (unless Share my position is off), callsign, team colour and role, the messages you send to TAK users, and, while your own emergency is active, a 911 alert with your position. TAK certificates you enroll are stored on the phone.
 
@@ -35,21 +44,22 @@ Shared channels from ATAK. Newer versions of MeshRelay Lite can also find and ad
 
 Map tile providers. When you open the map, tiles are downloaded from OpenStreetMap (street map) and the U.S. Geological Survey's The National Map (satellite and topo). These providers see your IP address and the map area you view.
 
-Google Play services. Used for location (the fused location provider) and for Nearby Connections. Google's handling of that data is covered by Google's own terms.
+Google Play services. Used for location (the fused location provider) and for Nearby Connections. Google's handling of that data is covered by Google's own terms. On a phone without Google Play services the app uses Android's own location service instead, and Nearby Connections is not used.
 
 RUNNING IN THE BACKGROUND
 
 - MeshRelay stays signed in and keeps listening after you leave its screen or swipe it away, so calls and PTT keys keep working. Android shows this as a notification for as long as it runs. Stop MeshRelay in that notification, or in the app, shuts it down completely.
-- With its screen closed, the microphone is used only while you hold a PTT key, while Full Duplex is on, during a voice call you made or answered, or while the open mic of your own emergency is on. That open mic keeps running with the screen closed, the app swiped away or the phone locked, until the emergency is cleared; the emergency notification shows whether the microphone is on. Stop MeshRelay closes it.
+- With its screen closed, the microphone is used only while you hold a PTT key, while Full Duplex is on, during a voice call you made or answered, while the open mic of your own emergency is on, or while the body cam of a Siyata handset runs with Audio on. The emergency open mic keeps running with the screen closed, the app swiped away or the phone locked, until the emergency is cleared; the emergency notification shows whether the microphone is on. Stop MeshRelay closes it.
+- With its screen closed, the camera is used only while the body cam of a Siyata handset runs. Stop in the body cam notification ends it, and so does Stop MeshRelay.
 - Start on boot (Settings > Connection) is off by default. When you turn it on, MeshRelay signs in again after the phone restarts, without opening its screen, and plays incoming audio. The microphone stays off until you tap Enable talking in the notification or open the app. While the switch is off, nothing runs when the phone starts.
 
 PERMISSIONS AND WHAT THEY ARE USED FOR
 
-- Microphone: Transmitting voice when you press PTT, voice calls, and the optional open mic after an emergency, which keeps running in the background until the emergency is cleared.
-- Location (precise and approximate): Your position for the map, dispatch, other phones, emergency alerts and an optional TAK server. The app does not ask for Android's "allow all the time" background location; it keeps using location with the screen off only while its foreground service runs, which Android shows as a notification.
-- Camera: Scanning QR codes (sign-in, server setup, TAK enrollment, key sharing). No photos or video are stored or sent.
-- Bluetooth and Nearby devices: Finding and connecting to nearby phones with Nearby Connections, and Bluetooth PTT accessories.
-- Notifications: Showing the connection status, incoming calls, group invites, messages, emergency alerts, and your own emergency with the state of its open mic.
+- Microphone: Transmitting voice when you press PTT, voice calls, and the optional open mic after an emergency, which keeps running in the background until the emergency is cleared. On Siyata handsets also the sound of the body cam, when Audio is on.
+- Location (precise and approximate): Your position for the map, dispatch, other phones, emergency alerts, an optional TAK server and the body cam watermark on Siyata handsets. The app does not ask for Android's "allow all the time" background location; it keeps using location with the screen off only while its foreground service runs, which Android shows as a notification.
+- Camera: Scanning QR codes (sign-in, server setup, TAK enrollment, key sharing, body cam setup); no photos or video from scanning are stored or sent. On Siyata handsets also the body cam, which sends video and can keep a copy on the phone (see Body cam).
+- Bluetooth and Nearby devices: Finding and connecting to nearby phones with Nearby Connections, and Bluetooth PTT accessories. A connected BTECH BS-50 speaker-mic is sent the name of the selected channel and the callsign of the person talking, for its screen.
+- Notifications: Showing the connection status, incoming calls, group invites, messages, emergency alerts, your own emergency with the state of its open mic, and the body cam while it runs.
 - Display over other apps: The optional floating PTT button.
 - Accessibility service (optional, off until you turn it on): Receiving the hardware PTT key you assigned while the app is in the background or the screen is off, and checking which app is in front so the key can be left to the ATAK plugin when ATAK is open. It does not record, store or send what is on your screen.
 - Battery optimisation exemption: So the connection can stay up in the background. The app asks for it only when you turn on Start on boot; you can grant or remove it in Android's battery settings.
@@ -59,7 +69,7 @@ PERMISSIONS AND WHAT THEY ARE USED FOR
 
 WHAT STAYS ON THE PHONE
 
-- Settings, sign-in details, channel keys, contacts, text message history, the channel you last selected and the channel pictures downloaded from the server are stored in the app's private storage. Android backup is disabled for the app.
+- Settings, sign-in details, channel keys, contacts, text message history, the body cam setup, the channel you last selected and the channel pictures downloaded from the server are stored in the app's private storage. Android backup is disabled for the app.
 - Audio the phone itself received for a channel's History is kept in memory only, up to 20 transmissions per channel, and is gone when the app closes. History from the server is fetched from the server when you open it.
 - Your answer to "Allow this ATAK to control MeshRelay?" is stored on the phone, for that ATAK build. Settings > ATAK control lists the ATAK builds you allowed or refused; Forget removes an answer, and MeshRelay asks again the next time that ATAK tries to connect.
 - Always listen on radio-bridge, Zello and mutual-aid channels is remembered so it comes back after MeshRelay restarts. For each of those channels the phone stores its number, kind and name, together with the server address and port, username and agency it was set under. It is saved only after the server has confirmed the channel, is removed when you turn always listen off or when the server removes the channel or gives its number to another channel, and is kept for one sign-in at a time, for up to 64 channels. Always listen on a group someone invites you to lasts only for the session. Listening started from a map marker in ATAK is never saved.
